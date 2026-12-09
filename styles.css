@@ -111,7 +111,7 @@ model-viewer > #ar-prompt > img {
 #scale-toggle {
   position: absolute;
   top: 16px;
-  right: 16px;
+  left: 16px;
   z-index: 10;
   min-height: 36px;
   padding: 0 16px;
@@ -149,6 +149,11 @@ model-viewer > #ar-prompt > img {
 @supports (top: env(safe-area-inset-top)) {
   #scale-toggle {
     top: calc(16px + env(safe-area-inset-top));
-    right: calc(16px + env(safe-area-inset-right));
+    left: calc(16px + env(safe-area-inset-left));
   }
+}
+
+/* During Android WebXR AR, move below model-viewer's close (X) button */
+model-viewer[ar-status="session-started"] #scale-toggle {
+  top: calc(72px + env(safe-area-inset-top, 0px));
 }
