@@ -16,7 +16,7 @@
   const button = document.getElementById('scale-toggle');
   if (!viewer || !button) return;
 
-  let scalingEnabled = true;
+  let scalingEnabled = false;
 
   // Finds model-viewer's internal renderer, used only to reset scale inside a
   // live WebXR session. Returns null if a future version changes this.
